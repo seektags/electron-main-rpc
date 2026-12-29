@@ -1,0 +1,10 @@
+node_modules/
+dist/
+coverage/
+*.tgz
+.electron-main-rpc/
+tests/integration/app/out/
+tests/integration/app/node_modules/
+tests/integration/app/package-lock.json
+tests/integration/results/
+tests/.tmp/

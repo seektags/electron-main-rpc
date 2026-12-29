@@ -1,0 +1,102 @@
+{
+  "name": "electron-main-rpc",
+  "version": "0.1.0",
+  "description": "Typed Electron main-process RPC with remote objects, callbacks and events",
+  "type": "module",
+  "main": "./dist/index.cjs",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js",
+      "require": "./dist/index.cjs"
+    },
+    "./events": {
+      "types": "./dist/events.d.ts",
+      "import": "./dist/events.js",
+      "require": "./dist/events.cjs"
+    },
+    "./types": {
+      "types": "./dist/types.d.ts",
+      "import": "./dist/types.js",
+      "require": "./dist/types.cjs"
+    },
+    "./runtime/main": {
+      "types": "./dist/runtime/main.d.ts",
+      "import": "./dist/runtime/main.js",
+      "require": "./dist/runtime/main.cjs"
+    },
+    "./runtime/preload": {
+      "types": "./dist/runtime/preload.d.ts",
+      "import": "./dist/runtime/preload.js",
+      "require": "./dist/runtime/preload.cjs"
+    },
+    "./runtime/renderer": {
+      "types": "./dist/runtime/renderer.d.ts",
+      "import": "./dist/runtime/renderer.js",
+      "require": "./dist/runtime/renderer.cjs"
+    }
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE",
+    "CHANGELOG.md"
+  ],
+  "scripts": {
+    "build": "tsup",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "test:integration": "npm run build && node tests/integration/run-production.mjs",
+    "test:integration:dev": "npm run build && node tests/integration/run-development.mjs",
+    "test:types": "npm run build && npm run integration:build && tsc --noEmit -p tests/integration/app/tsconfig.json",
+    "integration:install": "npm install --prefix tests/integration/app --ignore-scripts",
+    "preintegration:build": "npm run integration:install",
+    "integration:build": "cd tests/integration/app && electron-vite build",
+    "pack:check": "npm run build && npm pack --dry-run",
+    "prepublishOnly": "npm run build && npm test"
+  },
+  "peerDependencies": {
+    "electron": ">=28.0.0",
+    "electron-vite": ">=2.0.0",
+    "vite": ">=5.0.0"
+  },
+  "peerDependenciesMeta": {
+    "electron-vite": {
+      "optional": true
+    },
+    "vite": {
+      "optional": true
+    }
+  },
+  "dependencies": {
+    "picomatch": "^4.0.3",
+    "typescript": "^5.9.3"
+  },
+  "devDependencies": {
+    "@types/node": "^24.10.1",
+    "@types/picomatch": "^4.0.2",
+    "electron": "^39.2.7",
+    "electron-vite": "^5.0.0",
+    "tsup": "^8.5.1",
+    "vite": "^7.3.1",
+    "vitest": "^4.0.18"
+  },
+  "engines": {
+    "node": ">=20.19.0"
+  },
+  "keywords": [
+    "electron",
+    "electron-vite",
+    "rpc",
+    "ipc",
+    "typescript",
+    "proxy"
+  ],
+  "license": "MIT",
+  "publishConfig": {
+    "access": "public"
+  }
+}
