@@ -1,5 +1,7 @@
 # electron-main-rpc
 
+English | [简体中文](README.zh-CN.md)  
+
 A transparent TypeScript RPC library for Electron + electron-vite. Renderers directly import named exports from Main service modules, while the build plugin automatically generates the dispatcher, Preload bridge, remote proxies, and type declarations. Application code does not need to manually register IPC handlers, initialize Main/Preload, or make calls through `window.services`.
 
 ## Features

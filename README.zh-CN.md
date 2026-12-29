@@ -1,4 +1,5 @@
 # electron-main-rpc
+[English](README.md) | 简体中文  
 
 面向 Electron + electron-vite 的 TypeScript 透明 RPC 库。Renderer 直接导入 Main 服务模块的具名导出，构建插件自动生成 Dispatcher、Preload Bridge、远程代理和类型声明；业务代码不需要手动注册 IPC、初始化 Main/Preload，也不需要通过 `window.services` 调用。
 
